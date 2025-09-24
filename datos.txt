@@ -1,0 +1,10 @@
+Carrera: Diseño Multimedial
+Materia: Maquetado y Desarrollo Web
+Cuatrimestre: 2°
+Año: 2025
+Turno: Mañana
+Comisión: DMM2BP
+Modalidad de cursada: Presencial
+Nombre y apellido: Ignacio Bilbao, Facundo Pallela
+Instancia de evaluación: Primer Parcial
+Docente: Florencia Magalí Bilotti

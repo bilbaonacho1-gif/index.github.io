@@ -1,0 +1,250 @@
+:root{
+   --negro:#000000;
+  --azul:#0d47a1;
+  --line:#222;            /* más suave que black puro */
+  --fg:#1a1720;
+  --violeta:#0f00e7;      /* la que usás en textos/títulos */
+  
+  --maxw:1100px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family: 'Lora', serif; /* antes: system-ui, Segoe UI, ... */
+  color: var(--fg);
+  line-height: 1.65;
+}
+img,video{max-width:100%; height:auto; display:block}
+
+.container{width:min(100% - 1.5rem, var(--maxw)); margin-inline:auto}
+.section{padding:2rem 0}
+.section-title{
+  margin:0 0 1rem;
+  font-size:clamp(1.25rem,4vw,1.6rem);
+  font-family:'Playfair Display', serif;
+  font-weight:700;
+}
+/* ================= Header ================= */
+.site-header{
+  position:sticky; top:0; z-index:10;
+  background:#ff0000;
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .container{
+  display:flex; align-items:center; padding:.75rem 1rem;
+}
+.logo{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-weight:700; color:var(--violeta); text-decoration:none; font-size:1.1rem;
+}
+.logo-img{width:32px; height:32px; border-radius:50%; object-fit:cover}
+
+/* ================= Banner ================= */
+.banner{
+  position:relative; width:100%; aspect-ratio:16/9; max-height:90vh;
+  margin:0; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  text-align:center; color:#fff;
+}
+.banner-video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; z-index:0; filter:brightness(.6);
+}
+
+
+.peliculas-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+  gap:1.5rem; margin-top:2rem;
+}
+.peliculas{
+  position:relative; overflow:hidden; border-radius:14px; border:1px solid var(--line);
+  text-align:center; background:#fff;
+  background-color: #003366; /* azul oscuro para pelis */
+  color: white; /* para que el texto contraste */
+  padding: 40px 20px;
+}
+.peliculas img{
+  width:100%; aspect-ratio:3/4; object-fit:cover;
+  border-top-left-radius:12px; border-top-right-radius:12px;
+}
+.peliculas__name{
+  display:block; padding:.5rem; font-weight:700;
+  background:#2737925d; border-top:1px solid #ece9f1; color:var(--violeta);
+}
+.peliculas__desc{
+  position:absolute; inset:0; background:rgba(43, 109, 231, 0.445); color:#fff;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:1rem; opacity:0; transition:opacity .3s ease; font-size:.9rem; line-height:1.4;
+}
+.peliculas:hover .peliculas__desc{opacity:1}
+.peliculas__name:hover{background:#8c34ff; cursor:pointer}
+
+
+.conexion{
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columnas iguales */
+  gap: 24px;
+  align-items: start;
+}
+.conexion__imagen, .conexion__texto{height:100%}
+.conexion__imagen{ max-width: 100%;
+  border-radius: 12px;
+  display: block;}
+.conexion__imagen img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.conexion__texto{
+  background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:1.5rem; line-height:1.6; color:var(--violeta);
+}
+
+@media (max-width:768px){
+  .conexion{grid-template-columns:1fr}
+  .conexion__imagen, .temporadas__texto{height:auto}
+  .conexion__imagen img{height:auto}
+}
+@media (max-width: 768px) {
+  .conexion-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= Eventos (pastillas con acordeón) ================= */
+.personajes-grid{
+  display:grid;
+  grid-template-columns: 1fr;         /* móvil: 1 por fila */
+  gap: 1rem;
+}
+
+@media (min-width:640px){
+  .personajes-grid{ grid-template-columns: repeat(2, 1fr); }  /* tablet: 2 por fila */
+}
+@media (min-width:960px){
+  .personajes-grid{ grid-template-columns: repeat(4, 1fr); }  /* desktop: 4 por fila */
+}
+.personaje{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  overflow:hidden;
+  transition: transform .18s ease;
+   background-color: #b30000; /* rojo fuerte para personajes */
+  color: white;
+  padding: 40px 20px;
+}
+.personaje:hover{ transform: translateY(-3px); }
+
+.personaje summary{
+  list-style:none;
+  display:flex;
+  flex-direction:column;              /* imagen arriba, título debajo */
+  gap:.5rem;
+  padding: .75rem .75rem 0;           /* sin padding abajo para que la imagen apoye */
+  cursor:pointer;
+  user-select:none;
+}
+.personaje summary::-webkit-details-marker{ display:none; }
+
+.personaje summary img{
+  width:100%;
+  aspect-ratio: 4 / 3;                /* todas con la misma proporción */
+  object-fit: cover;
+  border-radius: 10px;
+  border:1px solid var(--line);
+}
+.personaje__title{
+  margin: .5rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 .25rem;
+}
+
+/* Flechita */
+.personaje summary::after{
+  content:"▾";
+  font-size:1.1rem;
+  color: var(--muted);
+  align-self:center;
+  transform: translateY(-2px);
+  transition: transform .2s ease;
+}
+.personaje[open] summary::after{ transform: rotate(180deg) translateY(2px); }
+
+/* Contenido desplegable */
+.personaje__content{
+  padding: 0 1rem 1rem;
+  color: var(--fg);
+  line-height: 1.6;
+  animation: fadeIn .25s ease;
+}
+.personaje__meta{
+  margin:.75rem 0 .5rem;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:.25rem;
+}
+
+
+/* Accesibilidad al tabular */
+.personaje summary:focus-visible{
+  outline: 2px solid ;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.fans-grid{
+ display:flex;
+  flex-wrap:wrap;         /* normal, no reverse */
+  gap:20px;
+  justify-content:center; /* centrado prolijo */
+}
+.fans{
+  background-color:#004080;
+  color:#fff;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  flex:1 1 260px;
+  max-width:320px;
+  box-sizing:border-box;
+}
+.fans__avatar{
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 10px;
+  border: 2px solid #fff;
+}
+.fans__text{ font-style: italic;
+  margin: .5rem 0;
+  color: #e0e0e0; }
+.fans__author{ font-weight: 700;
+  color: #ffd54f; /* un dorado para resaltar el nombre */
+  margin-top: .25rem; }
+
+.banner__title { 
+  font-family:'Playfair Display', serif; 
+  font-weight:700; 
+}
+.logo { 
+  font-family:'Playfair Display', serif; 
+}
+
+.fans__author {
+  font-family:'Playfair Display', serif;
+  font-weight:700;
+}
+.footer__social { display:flex; flex-wrap:wrap; gap:.5rem; }
+.footer__social .social{
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.4rem .6rem; border:1px solid var(--line);
+  border-radius:999px; text-decoration:none; color:var(--violeta);
+  font-weight:600; transition:transform .1s ease, box-shadow .1s ease, background-color .2s ease;
+}
+.footer__social .social:hover{ transform:translateY(-1px); box-shadow:0 2px 10px rgba(0,0,0,.06); background:#fff; }
+.footer__icon{ width:18px; height:18px; display:block; }
+
